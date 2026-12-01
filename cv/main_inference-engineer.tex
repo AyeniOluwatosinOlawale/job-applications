@@ -21,7 +21,7 @@
 \makecvtitle
 
 \section{Profile}
-Inference engineer who knows vLLM and SGLang from the inside: batching strategies, KV cache management, attention execution, scheduling. Benchmarked both engines on 2$\times$ H100 NVL at TP=2 — 5,965 tok/s peak, RadixAttention 1,443$\times$ TTFT speedup at 131K-token context. Built a 6-repo suite comparing llm-d vs NVIDIA Dynamo $\times$ vLLM/SGLang/TensorRT-LLM on Nebius H100 preemptible clusters: disaggregated prefill/decode, NIXL/NVLink KV cache transfer, heterogeneous scheduling. Profiled CUDA KV cache kernels with NVIDIA Nsight, diagnosed a memory bandwidth bottleneck, and redesigned the batching path for 3.8$\times$ throughput improvement. Physics degrees (BTech, MTech), MSc AI with Distinction.
+Works inside vLLM and SGLang: batching strategies, KV cache management, attention kernels, scheduling. Benchmarked both engines on 2$\times$ H100 NVL at TP=2 --- 5,965 tok/s peak; RadixAttention cuts TTFT 1,443$\times$ at 131K-token context (39 ms vs 55,565 ms). Built a 6-repo suite on Nebius H100 preemptible nodes: llm-d vs NVIDIA Dynamo across vLLM/SGLang/TensorRT-LLM --- disaggregated prefill/decode, NIXL/NVLink KV transfer, independent queue scaling per KEDA. Profiled CUDA KV cache kernels with Nsight, found memory bandwidth as the bottleneck, redesigned the batching path: 3.8$\times$ throughput. MSc AI with Distinction (Strathclyde, 2023); BTech and MTech Physics.
 
 \section{Core Competencies}
 \cvitem{Inference Engines}{vLLM, SGLang, TensorRT-LLM --- PagedAttention, RadixAttention, chunked prefill, prefix caching, continuous batching, disaggregated prefill/decode}
@@ -35,19 +35,19 @@ Inference engineer who knows vLLM and SGLang from the inside: batching strategie
 \cventry{Jan 2025--present}{Founder \& Lead Engineer}{Nexora Academic}{Glasgow, UK}{}{
   \begin{itemize}
     \item Benchmarked vLLM v0.30 vs SGLang v0.5.20 on 2$\times$ H100 NVL 94 GB (NVLink 4.0, CUDA 13.4), Qwen3-8B BF16, TP=2. Measured TTFT/TPOT/throughput/SLO across concurrency 1--128. Peak 5,965 tok/s; RadixAttention 1,443$\times$ TTFT speedup (39 ms vs 55,565 ms) at 131K-token context; 100\% SLO compliance at concurrency 128. Live: \href{https://inference-web-theta.vercel.app}{inference-web-theta.vercel.app}
-    \item Built a 6-repo benchmark suite on Nebius H100 preemptible clusters: llm-d vs NVIDIA Dynamo $\times$ vLLM/SGLang/TensorRT-LLM. Dynamo runs disaggregated prefill/decode workers with NIXL/NVLink KV cache transfer, NATS JetStream + etcd. llm-d uses InferencePool/InferenceModel CRDs, Kubernetes-native scheduling. KEDA autoscales prefill and decode queues independently. \href{https://github.com/AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark}{GitHub}
-    \item Built \textit{inference-optimizer}: multi-provider gateway (Claude, GPT-4o, Gemini) --- 3.87$\times$ faster via parallel execution, 14$\times$ throughput via dynamic concurrency, 61.4\% cost reduction via prompt caching, 64.3\% cheaper via model routing. \href{https://github.com/AyeniOluwatosinOlawale/inference-optimizer}{GitHub}
-    \item Designed and operated \textit{llm-inference-platform}: production LLM serving on GKE (NVIDIA L4 24 GB) --- vLLM 0.32.0 + SGLang 0.5.20 behind LiteLLM Proxy; KEDA autoscaling on queue depth; 27-target Prometheus stack + Grafana + AlertManager + Loki + DCGM Exporter; Argo CD GitOps; 723 live requests, 1.25M+ tokens.
-    \item Built \textit{inference-harness}: benchmark framework covering closed APIs (Anthropic, OpenAI, Gemini) and self-hosted engines (vLLM, SGLang, TensorRT-LLM) with GPU profiling and automated reporting. \href{https://github.com/AyeniOluwatosinOlawale/inference-harness}{GitHub}
+    \item Built a 6-repo benchmark suite on Nebius H100 preemptible nodes: llm-d vs NVIDIA Dynamo across vLLM/SGLang/TensorRT-LLM. Dynamo disaggregates prefill and decode workers, moving KV cache via NIXL/NVLink over NATS JetStream + etcd. llm-d uses InferencePool CRDs with Kubernetes-native scheduling; KEDA scales both queues on separate signals. 88,183 real requests, 34.27 req/s sustained. \href{https://github.com/AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark}{GitHub}
+    \item \textit{inference-optimizer} routes across Claude, GPT-4o, and Gemini: parallel execution is 3.87$\times$ faster, dynamic concurrency gives 14$\times$ throughput, prompt caching cuts cost 61.4\%, model routing another 64.3\%. \href{https://github.com/AyeniOluwatosinOlawale/inference-optimizer}{GitHub}
+    \item Ran \textit{llm-inference-platform} in production on GKE (NVIDIA L4 24 GB): vLLM 0.32.0 + SGLang 0.5.20 behind LiteLLM Proxy, KEDA scaling on queue depth, 27-target Prometheus + Grafana + AlertManager + Loki + DCGM, Argo CD GitOps. 723 live requests, 1.25M+ tokens.
+    \item \textit{inference-harness} benchmarks closed APIs (Anthropic, OpenAI, Gemini) and self-hosted engines (vLLM, SGLang, TensorRT-LLM) with GPU profiling and automated reporting. \href{https://github.com/AyeniOluwatosinOlawale/inference-harness}{GitHub}
   \end{itemize}
 }
 
 \cventry{Jan 2023--present}{Founder \& AI Consultant}{AnaburyAI Technology}{Glasgow, UK}{}{
   \begin{itemize}
-    \item CUDA KV cache kernel profiling with NVIDIA Nsight: diagnosed a memory bandwidth bottleneck in a production inference stack; 3.8$\times$ throughput improvement and 18$\times$ latency reduction via continuous batching redesign.
-    \item Deployed Qwen2.5-7B on RTX 4090 via vLLM/SGLang: 28$\times$ cost reduction with continuous batching and KV cache optimisation.
-    \item Fine-tuned Mistral 7B with LoRA/PEFT on a radiology corpus: +22\% diagnostic accuracy, $-$35\% hallucination rate; deployed as a production clinical inference API.
-    \item Built \textit{vllm-k8s-stack}: production LLM serving on Kubernetes --- KV-cache-aware routing, HPA autoscaling on GPU node pools, Prometheus/Grafana observability. \href{https://github.com/AyeniOluwatosinOlawale/vllm-k8s-stack}{GitHub}
+    \item Profiled CUDA KV cache kernels with Nsight on a production stack, found memory bandwidth as the bottleneck, redesigned the batching path: 3.8$\times$ throughput, 18$\times$ latency cut.
+    \item Served Qwen2.5-7B on an RTX 4090 with vLLM and SGLang: continuous batching and KV cache tuning, 28$\times$ cheaper.
+    \item Fine-tuned Mistral 7B with LoRA/PEFT on radiology data: +22\% diagnostic accuracy, $-$35\% hallucination rate. Deployed as a clinical inference API.
+    \item \textit{vllm-k8s-stack}: KV-cache-aware routing, GPU-node HPA autoscaling, Prometheus/Grafana. \href{https://github.com/AyeniOluwatosinOlawale/vllm-k8s-stack}{GitHub}
   \end{itemize}
 }
 
@@ -67,7 +67,7 @@ Inference engineer who knows vLLM and SGLang from the inside: batching strategie
 
 \cvitem{llm-inference-platform (GKE)}{Production LLM serving on GKE (NVIDIA L4): vLLM + SGLang + LiteLLM Proxy; KEDA queue-depth autoscaling; 27-target Prometheus; Argo CD GitOps; Terraform IaC. 723 live requests, 1.25M+ tokens served. \href{https://github.com/AyeniOluwatosinOlawale/llm-inference-platform}{GitHub}}
 
-\cvitem{inference-optimizer}{Multi-provider AI gateway: 3.87$\times$ faster, 14$\times$ throughput, 61.4\% cost reduction. Parallel execution, prompt caching, dynamic concurrency, model routing. \href{https://github.com/AyeniOluwatosinOlawale/inference-optimizer}{GitHub}}
+\cvitem{inference-optimizer}{Routes across Claude, GPT-4o, and Gemini: 3.87$\times$ faster via parallel execution, 14$\times$ throughput, 61.4\% cost reduction via prompt caching. \href{https://github.com/AyeniOluwatosinOlawale/inference-optimizer}{GitHub}}
 
 \cvitem{vllm-k8s-stack}{Kubernetes LLM serving: KV-cache-aware routing, HPA on GPU node pools, Prometheus/Grafana. \href{https://github.com/AyeniOluwatosinOlawale/vllm-k8s-stack}{GitHub}}
 
