@@ -1,0 +1,84 @@
+%% CV — Anthropic Staff+ Software Engineer, Deployment
+%% Compile: lualatex main_anthropic_staff-deployment-engineer.tex
+\documentclass[11pt,a4paper]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+\usepackage[scale=0.80]{geometry}
+\usepackage{hyperref}
+
+\name{Oluwatosin}{Ayeni}
+\address{Glasgow, Scotland, UK}{}{}
+\phone[mobile]{07727305230}
+\email{ayenioluwatosinolawale@gmail.com}
+\extrainfo{%
+  \href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} \quad
+  \href{https://www.linkedin.com/in/oluwatosinolawaleayeni/}{linkedin.com/in/oluwatosinolawaleayeni}
+}
+
+\begin{document}
+\makecvtitle
+
+\section{Profile}
+Staff-calibre Deployment Engineer with hands-on experience building and operating production-grade LLM serving infrastructure on Kubernetes at scale. Designed and shipped a full GitOps deployment pipeline for a dual-engine LLM platform (vLLM + SGLang on GKE) with Argo CD continuous deployment, Argo Rollouts canary releases, Terraform IaC, KEDA autoscaling, and comprehensive observability — serving 1.25M+ tokens in production. Deep understanding of LLM serving internals (PagedAttention, KV cache, speculative decoding) enables me to reason clearly about deployment reliability at the model layer, not just the infrastructure layer. Eager to bring this to Anthropic's deployment platform for Claude.
+
+\section{Core Competencies}
+\cvitem{Release Engineering}{Argo CD GitOps (3-min sync), Argo Rollouts canary deployments, feature-flag-driven rollouts, blue/green deployment patterns, automated rollback, GitHub Actions CI/CD pipelines}
+\cvitem{Kubernetes \& Infrastructure}{GKE, KEDA autoscaling on queue depth, HPA, Helm, Terraform IaC, NetworkPolicy default-deny, Kyverno pod security, Traefik TLS ingress, multi-tenant cluster hardening}
+\cvitem{Observability \& Reliability}{Prometheus (27 targets), Grafana 13 (3 custom dashboards), AlertManager (6 SLO rules), Loki + FluentBit DaemonSet, DCGM Exporter, startupProbe tuning for model loading}
+\cvitem{LLM Serving Infrastructure}{vLLM (PagedAttention, continuous batching), SGLang (RadixAttention, prefix caching, scales-to-zero), LiteLLM Proxy gateway, speculative decoding, AWQ quantisation, multi-node TP=2 on H100}
+\cvitem{Languages \& Tooling}{Python, Bash, YAML/Helm, Terraform, Docker, FastAPI, PostgreSQL, Redis, GitHub Actions, NVIDIA Nsight Systems}
+
+\section{Professional Experience}
+
+\cventry{Jan 2025--present}{Founder \& Lead Engineer}{Nexora Academic}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item Designed and operated a full GitOps deployment pipeline for a dual-engine LLM platform on GKE: Argo CD continuous deployment (3-min sync), Argo Rollouts canary releases, Terraform IaC, and NetworkPolicy default-deny with Kyverno pod security enforcement.
+    \item Built production LLM serving infrastructure: vLLM 0.32.0 + SGLang 0.5.20 serving Qwen3 8B AWQ + Llama 3.1 8B AWQ on NVIDIA L4 (24 GB); 723 requests, 1.25M+ tokens, \$152.82 infra over 5.3 days.
+    \item Engineered KEDA autoscaling on queue depth (not CPU — GPU pods at 5--15\% CPU when saturated); per-node hostPath weight cache reduced deployment cold starts from $\sim$5 min to $\sim$30 sec.
+    \item Deployed 27-target Prometheus + Grafana observability stack with 6 AlertManager SLO rules, DCGM GPU monitoring, and Loki log aggregation — full deployment health visibility.
+    \item Benchmarked production serving stack: vLLM vs SGLang on 2$\times$ H100 NVL 94 GB TP=2 — RadixAttention delivers 1,443$\times$ TTFT speedup at 131K context; 100\% SLO compliance at concurrency 128.
+  \end{itemize}
+}
+
+\cventry{Jan 2023--present}{Founder \& AI Consultant}{Vertinab / AnaburyAI Technology}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item 28$\times$ LLM cost reduction: deployed Qwen2.5-7B on RTX 4090 with vLLM/SGLang + CUDA-level KV cache profiling (3.8$\times$ throughput improvement via NVIDIA Nsight kernel analysis).
+    \item Iterated rapidly on inference deployment configurations, applying quantisation (AWQ) and speculative decoding to shorten the deploy-benchmark-tune loop from days to hours.
+    \item Fine-tuned Mistral 7B (LoRA/PEFT) on radiology data: $+22\%$ diagnostic accuracy; deployed as production API with health monitoring and auto-restart.
+  \end{itemize}
+}
+
+\cventry{2024--present}{Senior Software Engineer (Contract)}{EduTechConnect / Stellar Labs}{Remote}{}{
+  \begin{itemize}
+    \item Architected and deployed end-to-end automated pipeline (WhatsApp Cloud API $\to$ n8n $\to$ Zoho CRM $\to$ Supabase) with sub-500 ms latency, error handling, retries, and observability hooks — zero human intervention for 10k+ daily events.
+  \end{itemize}
+}
+
+\cventry{Mar 2026--present}{AI Automation Engineer}{EduTech Global}{Remote}{}{
+  \begin{itemize}
+    \item Built and deployed multi-step LLM automation workflows at production scale with structured output extraction and monitoring.
+  \end{itemize}
+}
+
+\cventry{Jan 2018--Jul 2022}{Data Analyst}{Bytelab Technologies Ltd}{Nigeria}{}{}
+
+\section{Key Projects}
+
+\cvitem{llm-inference-platform (GKE)}{Full production LLM deployment platform: Argo CD GitOps, Argo Rollouts canary, Terraform IaC, KEDA queue-depth autoscaling, LiteLLM Proxy gateway, Prometheus/Grafana/Loki observability, DCGM GPU monitoring, Traefik TLS. LIVE: 1.25M+ tokens served. \href{https://github.com/AyeniOluwatosinOlawale/llm-inference-platform}{github.com/AyeniOluwatosinOlawale/llm-inference-platform}}
+
+\cvitem{production-grade-nebius-llm-benchmark}{2$\times$3 inference benchmark on Nebius H100 SXM5: llm-d (Gateway API + KV-cache-aware routing) vs NVIDIA Dynamo (disaggregated prefill/decode via NATS JetStream + NIXL); Qwen3-27B TP=2; 88,183 real requests at 34.27 req/s sustained; TTFT p95 2.76s. \href{https://github.com/AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark}{github.com/AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark}}
+
+\cvitem{vllm-k8s-stack}{Kubernetes LLM serving stack with KV-cache-aware routing, HPA GPU autoscaling, canary rollout support, Prometheus/Grafana monitoring. \href{https://github.com/AyeniOluwatosinOlawale/vllm-k8s-stack}{github.com/AyeniOluwatosinOlawale/vllm-k8s-stack}}
+
+\cvitem{inference-optimizer}{Production AI Inference Gateway with 13 deployment-ready optimisations: 3.87$\times$ faster end-to-end, 14$\times$ throughput, 61.4\% cost reduction. Live dashboard at \href{https://inference-web-theta.vercel.app}{inference-web-theta.vercel.app}}
+
+\cvitem{llm-inference-benchmark (H100)}{vLLM vs SGLang on 2$\times$ H100 NVL TP=2: 5,965 tok/s peak, 1,443$\times$ TTFT speedup via RadixAttention at 131K context, 100\% SLO at concurrency 128. \href{https://inference-web-theta.vercel.app/benchmarks/llm}{inference-web-theta.vercel.app/benchmarks/llm}}
+
+\section{Education}
+\cventry{2022--2023}{MSc Artificial Intelligence and Applications, \textbf{Distinction}}{University of Strathclyde}{Glasgow, UK}{}{}
+\cventry{2010--2016}{MTech / BSc Physics}{Federal University of Technology Akure}{Nigeria}{}{}
+
+\section{Open Source}
+\cvitem{48 public repos}{\href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} — LLM serving stacks, Kubernetes deployment infrastructure, GPU benchmarks, fine-tuning pipelines}
+
+\end{document}

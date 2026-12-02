@@ -1,0 +1,23 @@
+Subject: Application for Staff+ Software Engineer, Deployment — Oluwatosin Ayeni
+
+Dear Hiring Team,
+
+I am writing to apply for the Staff+ Software Engineer, Deployment position at Anthropic. The strongest signal for my fit: I built a full production LLM deployment platform on Kubernetes from scratch — Argo CD GitOps, Argo Rollouts canary releases, Terraform IaC, KEDA autoscaling, Prometheus observability — and I deeply understand both the infrastructure layer and the LLM serving layer it delivers.
+
+Specific achievements directly relevant to this role:
+
+• GitOps deployment pipeline at production scale: Designed and operated Argo CD (3-min sync) + Argo Rollouts canary releases for a dual-engine LLM serving platform (vLLM + SGLang on GKE), serving 1.25M+ tokens in production with zero-downtime model rollouts and automated rollback on SLO breach.
+
+• Deployment reliability engineering: Built KEDA autoscaling on queue depth (not CPU), per-node hostPath weight caching (cold start ~5 min -> ~30 sec), Kyverno pod security, NetworkPolicy default-deny, and 6 AlertManager SLO rules — turning a complex multi-model serving stack into a system that holds up under load.
+
+• Benchmark-driven release confidence: Benchmarked vLLM vs SGLang on 2x H100 NVL TP=2 (5,965 tok/s peak, 100% SLO at concurrency 128); ran llm-d vs NVIDIA Dynamo across three serving engines on Nebius H100 SXM5 (88,183 real requests at 34.27 req/s sustained) — generating the data needed to ship confidently, not just fast.
+
+• End-to-end ownership: At Nexora Academic, I am the only engineer — I designed, deployed, monitored, and iterated on a production AI serving platform spanning Terraform, Kubernetes, GPU drivers, LLM serving configuration, and application layer.
+
+Anthropic's deployment engineering challenge is unique: Claude is a frontier model, its serving infra is a safety-critical system, and rollouts must be both fast and provably safe. I find that combination of rigor and velocity genuinely exciting.
+
+My CV is available at https://github.com/AyeniOluwatosinOlawale/job-applications/blob/master/cv/main_anthropic_staff-deployment-engineer.tex (LaTeX source) — I am happy to provide a compiled PDF on request, or please let me know if you need it in another format.
+
+Best regards,
+Oluwatosin Ayeni
+07727305230 | ayenioluwatosinolawale@gmail.com
