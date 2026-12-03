@@ -53,6 +53,7 @@ Fine-tuning & Models:
 - Qwen3-TinyStories-Training: complete Qwen3-based LM training pipeline — tokenizer training, architecture, training loop, generation eval (github.com/AyeniOluwatosinOlawale/Qwen3-TinyStories-Tokenizer-Model-Training)
 - embeddinggemma2-local-api: self-hosted EmbeddingGemma 2 API optimised for Apple Silicon — auto-start local embeddings, zero cloud dependency (github.com/AyeniOluwatosinOlawale/embeddinggemma2-local-api)
 - Building SLM from scratch: transformer architecture and training loop from first principles
+- anachat: self-hosted open-model inference server with OpenAI-compatible API — serving open LLMs locally with vLLM-style endpoint compatibility (github.com/AyeniOluwatosinOlawale/anachat)
 
 RAG & Agents:
 - Conversational Multi-PDF RAG Assistant: LangChain-based conversational query across multiple PDFs (github.com/AyeniOluwatosinOlawale/-Conversational-Multi-PDF-RAG-Assistant-using-LangChain)
