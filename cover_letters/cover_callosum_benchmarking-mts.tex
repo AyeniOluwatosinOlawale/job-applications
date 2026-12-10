@@ -1,0 +1,31 @@
+%% Cover Letter -- Callosum Research Engineer Benchmarking MTS
+\documentclass[a4paper]{letter}
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{hyperref}
+
+\address{Oluwatosin Ayeni \\ Glasgow, Scotland, UK \\ ayenioluwatosinolawale@gmail.com \\ 07727305230}
+\date{\today}
+
+\begin{document}
+\begin{letter}{Hiring Team \\ Callosum}
+
+\opening{Dear Hiring Team,}
+
+I am writing to apply for the Research Engineer, Benchmarking (Member of Technical Staff) role at Callosum. Designing and operating systematic benchmarking frameworks across heterogeneous AI hardware is the work I am most focused on right now, and my recent production-grade 2$\times$3 benchmark on Nebius H100 SXM5 is a direct demonstration of that.
+
+Three specific achievements that map to what this role requires:
+
+\begin{itemize}
+  \item \textbf{Production-grade 2$\times$3 benchmark across heterogeneous AI hardware:} I designed a complete benchmarking infrastructure comparing llm-d (aggregated, Gateway API + KV-cache-aware routing) vs NVIDIA Dynamo 1.6.1 (disaggregated prefill/decode via NATS JetStream + etcd + NIXL KV transfer) across vLLM 0.33.0 / SGLang 0.5.23 / TRT-LLM 25.01, running Qwen3-27B BF16 tp=2 on 2$\times$ H100 SXM5 (80 GB HBM each). The benchmarking system included 4 concurrent k6 load scenarios, Prometheus metric collection, and automated regression detection. LIVE results (500 VU stress): 88,183 requests, 34.27 req/s sustained, TTFT p95 2.76 s, \$1.09/GPU/hr on Nebius preemptible.
+
+  \item \textbf{Systematic H100 NVL inference benchmark -- 576+ measurement records:} I benchmarked vLLM v0.30 vs SGLang v0.5.20 on 2$\times$ H100 NVL 94 GB (NVLink 4.0, CUDA 13.4), Qwen3-8B BF16, TP=2 across 9 context lengths and 8 concurrency levels. This produced 576+ measurement records with TTFT, TPOT, throughput, and SLO compliance per configuration. RadixAttention delivers 1,443$\times$ TTFT speedup (39 ms vs 55,565 ms) at 131K-context. Live dashboard: \href{https://inference-web-theta.vercel.app/benchmarks/llm}{inference-web-theta.vercel.app/benchmarks/llm}.
+
+  \item \textbf{Unified benchmarking harness across hardware and engine types:} I built \textit{inference-harness} — a unified benchmarking system covering closed model APIs (Anthropic, OpenAI, Gemini) and open engines (vLLM, SGLang, TRT-LLM) with GPU profiling, automated regression detection, and a live web dashboard. Available at \href{https://github.com/AyeniOluwatosinOlawale/inference-harness}{github.com/AyeniOluwatosinOlawale/inference-harness}.
+\end{itemize}
+
+Callosum routes AI workloads across heterogeneous chip architectures — building rigorous benchmarking frameworks to characterise performance across those architectures is a core research challenge, and one I have been solving independently. I am happy to relocate to London.
+
+\closing{Yours sincerely,}
+
+\end{letter}
+\end{document}

@@ -1,0 +1,84 @@
+%% CV — Callosum ML Research Engineer MTS
+%% Compile: lualatex main_callosum_ml-research-engineer.tex
+\documentclass[11pt,a4paper]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+\usepackage[scale=0.80]{geometry}
+\usepackage{hyperref}
+
+\name{Oluwatosin}{Ayeni}
+\address{Glasgow, Scotland, UK}{}{}
+\phone[mobile]{07727305230}
+\email{ayenioluwatosinolawale@gmail.com}
+\extrainfo{%
+  \href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} \quad
+  \href{https://www.linkedin.com/in/oluwatosinolawaleayeni/}{linkedin.com/in/oluwatosinolawaleayeni}
+}
+
+\begin{document}
+\makecvtitle
+
+\section{Profile}
+ML Research Engineer specialising in inference engine internals, scheduler research, and memory management for large-scale LLM serving. I have conducted systematic research across vLLM and SGLang internals — PagedAttention vs RadixAttention scheduler behaviour, KV cache memory management under varying context lengths, and execution pipeline optimisation on H100 NVL and H100 SXM5 hardware. My production-grade 2$\times$3 benchmark on Nebius H100 SXM5 (llm-d + NVIDIA Dynamo 1.6.1 disaggregated prefill/decode across vLLM/SGLang/TRT-LLM) produced 88,183 real requests at 34.27 req/s sustained, characterising scheduler throughput-latency trade-offs under production multi-scenario load. Open to London in-person. MSc AI with Distinction, University of Strathclyde 2023.
+
+\section{Core Competencies}
+\cvitem{Inference Engine Research}{Deep understanding of vLLM PagedAttention and SGLang RadixAttention schedulers; KV cache block management; continuous batching execution pipeline; speculative decoding; prefill/decode disaggregation via NVIDIA Dynamo 1.6.1 + NIXL KV transfer}
+\cvitem{Memory Management}{VRAM pressure analysis under varying batch configurations; KV cache eviction policies; paged memory management under context length stress; memory bandwidth bottleneck identification via NVIDIA Nsight; 3.8$\times$ throughput improvement via kernel retuning}
+\cvitem{Scheduler Design \& Analysis}{Comparative analysis of scheduling strategies across 2$\times$3 engine matrix (aggregated vs disaggregated); NATS JetStream + etcd coordinator for disaggregated prefill/decode; KV-cache-aware routing in Kubernetes; KEDA autoscaling on queue depth}
+\cvitem{Benchmarking \& Measurement}{576+ measurement records across 9 context lengths and 8 concurrency levels; TTFT/TPOT/throughput/SLO compliance; k6 mixed-workload load testing (4 concurrent scenarios); live dashboard at inference-web-theta.vercel.app}
+\cvitem{Languages \& Tooling}{Python (primary), CUDA C++ (kernel profiling), PyTorch, Helm, Terraform, Argo CD, Prometheus/Grafana, DCGM Exporter, FastAPI}
+
+\section{Professional Experience}
+
+\cventry{Jan 2025--present}{Founder \& Lead Engineer}{Nexora Academic}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item \textbf{Production-grade 2$\times$3 inference benchmark on Nebius H100 SXM5:} Designed and executed a systematic research benchmark comparing llm-d (aggregated, Gateway API + KV-cache-aware routing) vs NVIDIA Dynamo 1.6.1 (disaggregated prefill/decode via NATS JetStream + etcd + NIXL KV transfer) across vLLM 0.33.0 / SGLang 0.5.23 / TRT-LLM 25.01, Qwen3-27B BF16 tp=2 on 2$\times$ H100 SXM5 (80 GB HBM each). LIVE results (llm-d + vLLM run 3 — 500 VU stress): 88,183 total requests, 34.27 req/s sustained, 0.09\% failure rate, TTFT p95 2.76 s.
+    \item \textbf{SGLang RadixAttention deep-dive:} Benchmarked vLLM v0.30 vs SGLang v0.5.20 on 2$\times$ NVIDIA H100 NVL 94 GB (NVLink 4.0, CUDA 13.4), Qwen3-8B BF16 TP=2. RadixAttention prefix caching delivers 1,443$\times$ TTFT speedup (39 ms vs 55,565 ms) at 131K-token context; 100\% SLO compliance at concurrency 1--128.
+    \item Designed and operated \textit{llm-inference-platform} on GKE (NVIDIA L4 24 GB): vLLM 0.32.0 + SGLang 0.5.20 serving Qwen3 8B AWQ + Llama 3.1 8B AWQ; LiteLLM Proxy gateway; KEDA autoscaling on GPU queue depth; Argo CD GitOps; Terraform IaC. 723 live requests, 1.25M+ tokens, \$152.82 infra over 5.3 days.
+    \item Full 27-target Prometheus + Grafana 13 observability stack; AlertManager; Loki + FluentBit; NVIDIA DCGM Exporter.
+  \end{itemize}
+}
+
+\cventry{Jan 2023--present}{Founder \& AI Consultant}{Vertinab / AnaburyAI Technology}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item 28$\times$ LLM cost reduction on RTX 4090 via vLLM/SGLang continuous batching and KV cache optimisation.
+    \item CUDA KV cache kernel profiling with NVIDIA Nsight: 3.8$\times$ throughput improvement; 18$\times$ latency reduction via continuous batching redesign — identified memory bandwidth as bottleneck.
+    \item Fine-tuned Mistral 7B on radiology data (Mistral 7B, PEFT/LoRA): +22\% diagnostic accuracy; fine-tuned Phi-4 and Qwen3 via LoRA pipelines; trained custom Qwen3-based language model from scratch.
+  \end{itemize}
+}
+
+\cventry{2024--present}{Senior Software Engineer (Contract)}{EduTechConnect / Stellar Labs}{Remote}{}{
+  \begin{itemize}
+    \item High-throughput real-time NLP pipeline: sub-500 ms end-to-end latency under concurrent load; structured output extraction, retries, observability.
+    \item Distributed automation engine integrating WhatsApp Cloud API, Zoho CRM, and Supabase.
+  \end{itemize}
+}
+
+\cventry{Mar 2026--present}{AI Automation Engineer}{EduTech Global}{Remote}{}{
+  \begin{itemize}
+    \item LLM inference workflows with structured output, multi-step reasoning, and automated evaluation pipelines.
+  \end{itemize}
+}
+
+\cventry{Jan 2018--Jul 2022}{Data Analyst}{Bytelab Technologies Ltd}{Nigeria}{}{}
+
+\section{Key Projects}
+
+\cvitem{production-grade-nebius-llm-benchmark}{2$\times$3 inference research benchmark on Nebius H100 SXM5 — llm-d (aggregated) vs NVIDIA Dynamo 1.6.1 (disaggregated, NIXL KV transfer) across vLLM/SGLang/TRT-LLM; Qwen3-27B tp=2; 88,183 real requests at 34.27 req/s. \href{https://github.com/AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark}{github.com/.../production-grade-nebius-llm-benchmark}}
+
+\cvitem{llm-inference-benchmark (H100)}{vLLM vs SGLang on 2$\times$ H100 NVLink — RadixAttention vs PagedAttention scheduler analysis; 1,443$\times$ TTFT speedup at 131K context; 576+ measurement records. \href{https://github.com/AyeniOluwatosinOlawale/llm-inference-benchmark}{github.com/AyeniOluwatosinOlawale/llm-inference-benchmark}}
+
+\cvitem{nebius-dynamo-sglang}{NVIDIA Dynamo 1.6.1 + SGLang disaggregated inference on Nebius H100 SXM5 — Qwen3-32B tp=2; NATS JetStream + etcd + NIXL KV transfer for prefill/decode disaggregation. \href{https://github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}{github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}}
+
+\cvitem{phase2-llm-inference-deep-dive}{CUDA KV cache kernel profiling (NVIDIA Nsight Systems + Compute): memory bandwidth bottleneck identification, 3.8$\times$ throughput improvement, speculative decoding experiments on RTX 4090. \href{https://github.com/AyeniOluwatosinOlawale/phase2-llm-inference-deep-dive}{github.com/AyeniOluwatosinOlawale/phase2-llm-inference-deep-dive}}
+
+\cvitem{phase3-model-architecture}{Transformer internals research lab: MHA/GQA/MLA attention variants, Dense vs MoE, VRAM calculator, architecture trade-off analysis. \href{https://github.com/AyeniOluwatosinOlawale/phase3-model-architecture}{github.com/AyeniOluwatosinOlawale/phase3-model-architecture}}
+
+\section{Education}
+\cventry{2022--2023}{MSc Artificial Intelligence and Applications, \textbf{Distinction}}{University of Strathclyde}{Glasgow, UK}{}{}
+\cventry{2010--2016}{MTech / BSc Physics}{Federal University of Technology Akure}{Nigeria}{}{}
+
+\section{Open Source}
+\cvitem{48 public repos}{\href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} — inference research benchmarks, Kubernetes stacks, CUDA profiling labs, fine-tuning pipelines}
+
+\end{document}

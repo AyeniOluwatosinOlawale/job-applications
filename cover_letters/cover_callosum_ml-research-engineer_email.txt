@@ -1,0 +1,19 @@
+Dear Hiring Team,
+
+I am writing to apply for the ML Research Engineer (Member of Technical Staff) role at Callosum. The role requires deep understanding of inference engine internals, scheduler design, and memory management under real production loads — this is precisely the work I conduct independently through systematic benchmarking on H100 hardware.
+
+Three specific research contributions directly relevant to this role:
+
+• Production-grade 2×3 inference research benchmark on Nebius H100 SXM5: I designed and executed a systematic comparison of llm-d (aggregated, Gateway API + KV-cache-aware routing) vs NVIDIA Dynamo 1.6.1 (disaggregated prefill/decode via NATS JetStream + etcd + NIXL KV transfer) across vLLM 0.33.0 / SGLang 0.5.23 / TRT-LLM 25.01, running Qwen3-27B BF16 tp=2 on 2× H100 SXM5. LIVE results (500 VU stress): 88,183 real requests, 34.27 req/s sustained, TTFT p95 2.76s, 0.09% failure rate.
+
+• SGLang RadixAttention vs vLLM PagedAttention -- memory management analysis: I benchmarked vLLM v0.30 vs SGLang v0.5.20 on 2× H100 NVL 94 GB (NVLink 4.0, CUDA 13.4), Qwen3-8B BF16, TP=2 across 576+ measurement records. RadixAttention prefix caching delivers 1,443x TTFT speedup (39ms vs 55,565ms) at 131K-token context. Live: https://inference-web-theta.vercel.app/benchmarks/llm
+
+• CUDA KV cache kernel execution analysis: Using NVIDIA Nsight Systems and Compute, I profiled CUDA KV cache kernel memory access patterns on RTX 4090, identified memory bandwidth as the primary bottleneck, and retuned the execution pipeline — achieving 3.8x throughput improvement and 18x latency reduction via continuous batching redesign.
+
+Callosum is building the routing and scheduling layer that makes AI workloads run efficiently across heterogeneous chip architectures. The ML Research Engineer role operating on vLLM/SGLang internals, scheduler design, and memory management is exactly the intersection of research and systems I want to work on. I am happy to relocate to London.
+
+My CV is available at https://github.com/AyeniOluwatosinOlawale/job-applications/blob/master/cv/main_callosum_ml-research-engineer.tex (LaTeX source) — I am happy to provide a compiled PDF on request, or please let me know if you need it in another format.
+
+Best regards,
+Oluwatosin Ayeni
+07727305230 | ayenioluwatosinolawale@gmail.com

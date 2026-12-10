@@ -1,0 +1,19 @@
+Dear Hiring Team,
+
+I am writing to apply for the Accelerator Systems Software (Member of Technical Staff) role at Callosum. The role sits at the intersection of hardware characteristics and inference engine design -- understanding how memory bandwidth, HBM capacity, NVLink topology, and tensor parallelism interact to determine serving efficiency is work I have been conducting directly on RTX 4090, H100 NVL, and H100 SXM5 hardware.
+
+Three specific contributions that demonstrate hardware-software co-design experience:
+
+• CUDA kernel profiling -- memory bandwidth bottleneck on RTX 4090: Using NVIDIA Nsight Systems and Compute, I profiled CUDA KV cache kernel memory access patterns, identified memory bandwidth as the primary bottleneck, and retuned the execution pipeline for 3.8x throughput improvement and 18x latency reduction via continuous batching redesign. This was hardware-specific work: the same change does not transfer between RTX 4090 and H100 due to different memory subsystem characteristics. https://github.com/AyeniOluwatosinOlawale/phase2-llm-inference-deep-dive
+
+• NVIDIA Dynamo 1.6.1 disaggregated prefill/decode on H100 SXM5: I deployed and characterised NVIDIA Dynamo's disaggregated inference stack on Nebius H100 SXM5 (80GB HBM each, tp=2), implementing NIXL KV transfer for hardware-accelerated KV cache movement between prefill and decode workers. https://github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang
+
+• AWQ quantisation tuning for NVIDIA L4 (24GB VRAM): For my production GKE deployment, I selected and configured AWQ quantisation for Qwen3-8B and Llama 3.1 8B to fit the NVIDIA L4 24GB VRAM budget while maintaining serving throughput targets. DCGM Exporter monitored live GPU utilisation (19.3GB/24GB VRAM, 49°C, 33W) in production.
+
+Callosum is building the routing and scheduling layer that sits between AI workloads and heterogeneous accelerators -- the accelerator systems software role is exactly the hardware-software boundary I want to operate at. I am happy to relocate to London.
+
+My CV is available at https://github.com/AyeniOluwatosinOlawale/job-applications/blob/master/cv/main_callosum_accelerator-systems.tex (LaTeX source) — I am happy to provide a compiled PDF on request, or please let me know if you need it in another format.
+
+Best regards,
+Oluwatosin Ayeni
+07727305230 | ayenioluwatosinolawale@gmail.com

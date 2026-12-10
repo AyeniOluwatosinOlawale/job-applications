@@ -1,0 +1,31 @@
+%% Cover Letter -- Callosum Accelerator Systems Software MTS
+\documentclass[a4paper]{letter}
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{hyperref}
+
+\address{Oluwatosin Ayeni \\ Glasgow, Scotland, UK \\ ayenioluwatosinolawale@gmail.com \\ 07727305230}
+\date{\today}
+
+\begin{document}
+\begin{letter}{Hiring Team \\ Callosum}
+
+\opening{Dear Hiring Team,}
+
+I am writing to apply for the Accelerator Systems Software (Member of Technical Staff) role at Callosum. The role sits at the intersection of hardware characteristics and inference engine design -- understanding how memory bandwidth, HBM capacity, NVLink topology, and tensor parallelism interact to determine serving efficiency is work I have been conducting directly on RTX 4090, H100 NVL, and H100 SXM5 hardware.
+
+Three specific contributions that demonstrate hardware-software co-design experience:
+
+\begin{itemize}
+  \item \textbf{CUDA kernel profiling -- memory bandwidth bottleneck on RTX 4090:} Using NVIDIA Nsight Systems and Compute, I profiled CUDA KV cache kernel memory access patterns, identified memory bandwidth as the primary bottleneck, and retuned the execution pipeline for 3.8$\times$ throughput improvement and 18$\times$ latency reduction via continuous batching redesign. This was hardware-specific work: the same change does not transfer between RTX 4090 and H100 due to different memory subsystem characteristics. Documented in \href{https://github.com/AyeniOluwatosinOlawale/phase2-llm-inference-deep-dive}{phase2-llm-inference-deep-dive}.
+
+  \item \textbf{NVIDIA Dynamo 1.6.1 disaggregated prefill/decode on H100 SXM5:} I deployed and characterised NVIDIA Dynamo's disaggregated inference stack on Nebius H100 SXM5 (80 GB HBM each, tp=2), implementing NIXL KV transfer for hardware-accelerated KV cache movement between prefill and decode workers. This required understanding the hardware-level memory transfer characteristics of the SXM5 interconnect to configure NIXL correctly. \href{https://github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}{github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}.
+
+  \item \textbf{AWQ quantisation tuning for NVIDIA L4 (24 GB VRAM):} For my production GKE deployment, I selected and configured AWQ quantisation for Qwen3-8B and Llama 3.1 8B to fit the NVIDIA L4 24 GB VRAM budget while maintaining serving throughput targets. This required hardware-aware model configuration rather than generic quantisation. DCGM Exporter monitored live GPU utilisation (19.3 GB/24 GB VRAM, 49$^{\circ}$C, 33 W) in production.
+\end{itemize}
+
+Callosum is building the routing and scheduling layer that sits between AI workloads and heterogeneous accelerators -- the accelerator systems software role is exactly the hardware-software boundary I want to operate at. I am happy to relocate to London.
+
+\closing{Yours sincerely,}
+
+\end{letter}
+\end{document}

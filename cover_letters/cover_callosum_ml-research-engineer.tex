@@ -1,0 +1,31 @@
+%% Cover Letter -- Callosum ML Research Engineer MTS
+\documentclass[a4paper]{letter}
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{hyperref}
+
+\address{Oluwatosin Ayeni \\ Glasgow, Scotland, UK \\ ayenioluwatosinolawale@gmail.com \\ 07727305230}
+\date{\today}
+
+\begin{document}
+\begin{letter}{Hiring Team \\ Callosum}
+
+\opening{Dear Hiring Team,}
+
+I am writing to apply for the ML Research Engineer (Member of Technical Staff) role at Callosum. The role requires deep understanding of inference engine internals, scheduler design, and memory management under real production loads — this is precisely the work I conduct independently through systematic benchmarking on H100 hardware.
+
+Three specific research contributions directly relevant to this role:
+
+\begin{itemize}
+  \item \textbf{Production-grade 2$\times$3 inference research benchmark on Nebius H100 SXM5:} I designed and executed a systematic comparison of llm-d (aggregated, Gateway API + KV-cache-aware routing) vs NVIDIA Dynamo 1.6.1 (disaggregated prefill/decode via NATS JetStream + etcd + NIXL KV transfer) across vLLM 0.33.0 / SGLang 0.5.23 / TRT-LLM 25.01, running Qwen3-27B BF16 tp=2 on 2$\times$ H100 SXM5. This required deep understanding of each engine's scheduler design to interpret the differences. LIVE results (500 VU stress): 88,183 real requests, 34.27 req/s sustained, TTFT p95 2.76 s, 0.09\% failure rate.
+
+  \item \textbf{SGLang RadixAttention vs vLLM PagedAttention -- memory management analysis:} I benchmarked vLLM v0.30 vs SGLang v0.5.20 on 2$\times$ H100 NVL 94 GB (NVLink 4.0, CUDA 13.4), Qwen3-8B BF16, TP=2 across 576+ measurement records. RadixAttention prefix caching delivers 1,443$\times$ TTFT speedup (39 ms vs 55,565 ms) at 131K-token context, explaining the KV block memory management behaviour that makes this possible. Live: \href{https://inference-web-theta.vercel.app/benchmarks/llm}{inference-web-theta.vercel.app/benchmarks/llm}.
+
+  \item \textbf{CUDA KV cache kernel execution analysis:} Using NVIDIA Nsight Systems and Compute, I profiled CUDA KV cache kernel memory access patterns on RTX 4090, identified memory bandwidth as the primary bottleneck, and retuned the execution pipeline — achieving 3.8$\times$ throughput improvement and 18$\times$ latency reduction via continuous batching redesign. Documented in \href{https://github.com/AyeniOluwatosinOlawale/phase2-llm-inference-deep-dive}{phase2-llm-inference-deep-dive}.
+\end{itemize}
+
+Callosum is building the routing and scheduling layer that makes AI workloads run efficiently across heterogeneous chip architectures. The ML Research Engineer role operating on vLLM/SGLang internals, scheduler design, and memory management is exactly the intersection of research and systems I want to work on. I am happy to relocate to London.
+
+\closing{Yours sincerely,}
+
+\end{letter}
+\end{document}

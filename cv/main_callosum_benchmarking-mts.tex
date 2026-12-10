@@ -1,0 +1,83 @@
+%% CV — Callosum Research Engineer Benchmarking MTS
+%% Compile: lualatex main_callosum_benchmarking-mts.tex
+\documentclass[11pt,a4paper]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+\usepackage[scale=0.80]{geometry}
+\usepackage{hyperref}
+
+\name{Oluwatosin}{Ayeni}
+\address{Glasgow, Scotland, UK}{}{}
+\phone[mobile]{07727305230}
+\email{ayenioluwatosinolawale@gmail.com}
+\extrainfo{%
+  \href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} \quad
+  \href{https://www.linkedin.com/in/oluwatosinolawaleayeni/}{linkedin.com/in/oluwatosinolawaleayeni}
+}
+
+\begin{document}
+\makecvtitle
+
+\section{Profile}
+Research engineer specialising in AI inference benchmarking frameworks across heterogeneous hardware. I design and operate production-grade benchmarking systems: a 2$\times$3 engine matrix benchmark (llm-d vs NVIDIA Dynamo 1.6.1 disaggregated across vLLM/SGLang/TRT-LLM) on Nebius H100 SXM5 generated 88,183 real requests at 34.27 req/s sustained with TTFT p95 2.76 s; a separate H100 NVL benchmark across 576+ measurement records delivered 1,443$\times$ TTFT speedup measurement via RadixAttention prefix caching. I build unified harnesses that cover closed APIs (Anthropic, OpenAI, Gemini) and open engines (vLLM, SGLang, TRT-LLM) with GPU profiling, regression detection, and live web dashboards. Open to London in-person. MSc AI with Distinction, University of Strathclyde 2023.
+
+\section{Core Competencies}
+\cvitem{Benchmarking Framework Design}{Systematic multi-dimensional benchmark methodology (engine $\times$ scheduler $\times$ hardware); k6 mixed-workload load testing (4 concurrent scenarios: short/medium/long/context-stress); TTFT/TPOT/throughput/SLO compliance measurement; regression detection}
+\cvitem{Heterogeneous Hardware}{NVIDIA H100 SXM5 (80 GB HBM, Nebius cloud), H100 NVL 94 GB (NVLink 4.0), RTX 4090; tensor parallelism TP=2; hardware-specific performance characterisation; memory bandwidth analysis via NVIDIA Nsight}
+\cvitem{Inference Engine Coverage}{vLLM (PagedAttention, continuous batching), SGLang (RadixAttention, prefix caching, speculative decoding), TensorRT-LLM 25.01, NVIDIA Dynamo 1.6.1 (disaggregated prefill/decode); LiteLLM Proxy multi-engine gateway}
+\cvitem{Observability \& Dashboards}{27-target Prometheus stack, Grafana 13 (3 custom dashboards: engine comparison, GPU utilisation, gateway), DCGM Exporter for GPU metrics, AlertManager, live web benchmark dashboard (inference-web-theta.vercel.app)}
+\cvitem{Languages \& Tooling}{Python (primary), k6 (load testing), Prometheus/PromQL, Grafana, Helm, Terraform, Docker, GitHub Actions, FastAPI, CUDA profiling (Nsight)}
+
+\section{Professional Experience}
+
+\cventry{Jan 2025--present}{Founder \& Lead Engineer}{Nexora Academic}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item \textbf{Production-grade 2$\times$3 benchmark on Nebius H100 SXM5:} Designed complete benchmarking infrastructure for llm-d (aggregated, Gateway API + KV-cache-aware routing) vs NVIDIA Dynamo 1.6.1 (disaggregated prefill/decode via NATS JetStream + etcd + NIXL KV transfer) across vLLM 0.33.0 / SGLang 0.5.23 / TRT-LLM 25.01; Qwen3-27B BF16 tp=2 on 2$\times$ H100 SXM5 (80 GB HBM each). k6 mixed-workload test (4 concurrent scenarios). LIVE results (500 VU stress): 88,183 requests, 34.27 req/s sustained, 0.09\% failure rate, TTFT p95 2.76 s, \$1.09/GPU/hr.
+    \item \textbf{H100 NVL systematic benchmark:} vLLM v0.30 vs SGLang v0.5.20 on 2$\times$ H100 NVL 94 GB (NVLink 4.0, CUDA 13.4), Qwen3-8B BF16, TP=2 — 576+ measurement records across 9 context lengths and 8 concurrency levels; TTFT/TPOT/throughput/SLO compliance analysis; RadixAttention delivers 1,443$\times$ TTFT speedup (39 ms vs 55,565 ms) at 131K context.
+    \item Built \textit{inference-harness}: unified benchmarking harness for closed + open model APIs (Anthropic, OpenAI, Gemini, vLLM, SGLang, TRT-LLM) with GPU profiling and live web dashboard.
+    \item 27-target Prometheus + Grafana 13 (engine comparison, GPU utilisation, gateway dashboards) + DCGM Exporter for real-time GPU metric collection.
+  \end{itemize}
+}
+
+\cventry{Jan 2023--present}{Founder \& AI Consultant}{Vertinab / AnaburyAI Technology}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item 28$\times$ LLM cost reduction on RTX 4090 via vLLM/SGLang: systematic benchmarking of continuous batching and KV cache optimisation to identify best configuration.
+    \item CUDA KV cache kernel profiling with NVIDIA Nsight: 3.8$\times$ throughput improvement; memory bandwidth bottleneck analysis; speculative decoding experiments.
+    \item Built \textit{inference-optimizer}: 13-optimisation benchmark showing 3.87$\times$ speedup via parallel execution, 61.4\% cost reduction via prompt caching, 14$\times$ throughput via concurrency — live at \href{https://inference-web-theta.vercel.app}{inference-web-theta.vercel.app}.
+  \end{itemize}
+}
+
+\cventry{2024--present}{Senior Software Engineer (Contract)}{EduTechConnect / Stellar Labs}{Remote}{}{
+  \begin{itemize}
+    \item High-throughput real-time NLP pipeline benchmarking: sub-500 ms end-to-end latency validation under concurrent load.
+  \end{itemize}
+}
+
+\cventry{Mar 2026--present}{AI Automation Engineer}{EduTech Global}{Remote}{}{
+  \begin{itemize}
+    \item LLM inference evaluation pipelines and benchmarking for student chatbot performance at scale.
+  \end{itemize}
+}
+
+\cventry{Jan 2018--Jul 2022}{Data Analyst}{Bytelab Technologies Ltd}{Nigeria}{}{}
+
+\section{Key Projects}
+
+\cvitem{production-grade-nebius-llm-benchmark}{2$\times$3 research benchmark on Nebius H100 SXM5 — llm-d vs NVIDIA Dynamo 1.6.1 across vLLM/SGLang/TRT-LLM; Qwen3-27B tp=2; k6 4-scenario load test; 88,183 requests at 34.27 req/s. \href{https://github.com/AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark}{github.com/.../production-grade-nebius-llm-benchmark}}
+
+\cvitem{llm-inference-benchmark (H100)}{576+ measurement records across H100 NVL hardware; vLLM vs SGLang RadixAttention/PagedAttention comparison; 1,443$\times$ TTFT speedup at 131K context; live dashboard. \href{https://github.com/AyeniOluwatosinOlawale/llm-inference-benchmark}{github.com/AyeniOluwatosinOlawale/llm-inference-benchmark}}
+
+\cvitem{inference-harness}{Unified benchmarking harness: closed APIs + open engines (vLLM, SGLang, TRT-LLM) with GPU profiling, automated regression detection, live web dashboard. \href{https://github.com/AyeniOluwatosinOlawale/inference-harness}{github.com/AyeniOluwatosinOlawale/inference-harness}}
+
+\cvitem{inference-optimizer}{13-optimisation benchmark: 3.87$\times$ speedup, 61.4\% cost reduction, 14$\times$ throughput; multi-provider (Claude, GPT, Gemini); live at inference-web-theta.vercel.app. \href{https://github.com/AyeniOluwatosinOlawale/inference-optimizer}{github.com/AyeniOluwatosinOlawale/inference-optimizer}}
+
+\cvitem{nebius-dynamo-sglang}{Standalone NVIDIA Dynamo + SGLang disaggregated benchmark on Nebius H100 SXM5 — Qwen3-32B tp=2; NATS JetStream + etcd + NIXL KV transfer. \href{https://github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}{github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}}
+
+\section{Education}
+\cventry{2022--2023}{MSc Artificial Intelligence and Applications, \textbf{Distinction}}{University of Strathclyde}{Glasgow, UK}{}{}
+\cventry{2010--2016}{MTech / BSc Physics}{Federal University of Technology Akure}{Nigeria}{}{}
+
+\section{Open Source}
+\cvitem{48 public repos}{\href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} — inference benchmarks, GPU profiling labs, Kubernetes stacks, fine-tuning pipelines}
+
+\end{document}

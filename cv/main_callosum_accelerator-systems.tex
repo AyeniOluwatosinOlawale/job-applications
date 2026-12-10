@@ -1,0 +1,83 @@
+%% CV — Callosum Accelerator Systems Software MTS
+%% Compile: lualatex main_callosum_accelerator-systems.tex
+\documentclass[11pt,a4paper]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+\usepackage[scale=0.80]{geometry}
+\usepackage{hyperref}
+
+\name{Oluwatosin}{Ayeni}
+\address{Glasgow, Scotland, UK}{}{}
+\phone[mobile]{07727305230}
+\email{ayenioluwatosinolawale@gmail.com}
+\extrainfo{%
+  \href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} \quad
+  \href{https://www.linkedin.com/in/oluwatosinolawaleayeni/}{linkedin.com/in/oluwatosinolawaleayeni}
+}
+
+\begin{document}
+\makecvtitle
+
+\section{Profile}
+Accelerator systems software engineer operating at the intersection of hardware characteristics and inference engine design. I have profiled CUDA KV cache operations on RTX 4090 and NVIDIA H100 hardware using Nsight Systems and Compute, identified memory bandwidth as the primary bottleneck in KV cache access patterns, and achieved 3.8$\times$ throughput improvement and 18$\times$ latency reduction via kernel retuning and continuous batching redesign. I have characterised inference performance across heterogeneous accelerators — RTX 4090 (24 GB), H100 NVLink (94 GB per GPU), and H100 SXM5 (80 GB HBM) — building understanding of how memory bandwidth, HBM capacity, NVLink topology, and tensor parallelism interact to determine serving efficiency. Open to London in-person. MSc AI with Distinction, University of Strathclyde 2023.
+
+\section{Core Competencies}
+\cvitem{CUDA \& GPU Profiling}{NVIDIA Nsight Systems + Compute; kernel memory access pattern analysis; KV cache CUDA kernel profiling; memory bandwidth bottleneck identification; 3.8$\times$ throughput improvement on RTX 4090 via kernel retuning and access pattern optimisation}
+\cvitem{Hardware-Software Co-Design}{Accelerator-aware serving configuration: HBM capacity planning, NVLink bandwidth utilisation, tensor parallelism mapping (TP=2 on H100 NVLink), VRAM pressure analysis under varying batch sizes; hardware-specific quantisation (AWQ on NVIDIA L4 24 GB)}
+\cvitem{Inference Engine Integration}{vLLM PagedAttention, SGLang RadixAttention, TensorRT-LLM 25.01, NVIDIA Dynamo 1.6.1 disaggregated prefill/decode (NIXL KV transfer); engine-hardware tuning across RTX 4090, H100 NVL, H100 SXM5}
+\cvitem{Systems Software}{Multi-node Kubernetes (NVIDIA device plugin, GKE GPU node pools), KEDA queue-depth autoscaling, Terraform IaC, Helm, Argo CD GitOps, DCGM Exporter for accelerator monitoring, NATS JetStream}
+\cvitem{Languages \& Tooling}{Python (primary), CUDA C++ (profiling), Prometheus/PromQL, Grafana, Docker, FastAPI, k6 load testing, GitHub Actions}
+
+\section{Professional Experience}
+
+\cventry{Jan 2025--present}{Founder \& Lead Engineer}{Nexora Academic}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item \textbf{Heterogeneous accelerator benchmarking (H100 SXM5):} Designed a 2$\times$3 research benchmark comparing aggregated vs disaggregated inference schedulers (llm-d vs NVIDIA Dynamo 1.6.1) across vLLM 0.33.0 / SGLang 0.5.23 / TRT-LLM 25.01, running Qwen3-27B BF16 tp=2 on 2$\times$ H100 SXM5 (80 GB HBM each). NVIDIA Dynamo 1.6.1 disaggregation implemented via NATS JetStream + etcd + NIXL KV transfer. LIVE results (500 VU stress): 88,183 requests, 34.27 req/s sustained, TTFT p95 2.76 s, \$1.09/GPU/hr.
+    \item \textbf{H100 NVL hardware characterisation:} Benchmarked vLLM v0.30 vs SGLang v0.5.20 on 2$\times$ H100 NVL 94 GB (NVLink 4.0, CUDA 13.4), Qwen3-8B BF16, TP=2 — 576+ measurement records; RadixAttention 1,443$\times$ TTFT speedup at 131K-context; 100\% SLO compliance at concurrency 128.
+    \item \textbf{Production LLM serving on NVIDIA L4 (GKE):} Deployed \textit{llm-inference-platform} with vLLM 0.32.0 + SGLang 0.5.20 serving Qwen3 8B AWQ + Llama 3.1 8B AWQ on NVIDIA L4 24 GB; KEDA autoscaling on GPU queue depth; AWQ quantisation for VRAM budget; 723 live requests, 1.25M+ tokens.
+    \item Full DCGM Exporter observability via custom PodMonitor; 27-target Prometheus + Grafana GPU utilisation dashboard.
+  \end{itemize}
+}
+
+\cventry{Jan 2023--present}{Founder \& AI Consultant}{Vertinab / AnaburyAI Technology}{Glasgow, UK}{}{
+  \begin{itemize}
+    \item CUDA KV cache kernel profiling on RTX 4090 with NVIDIA Nsight: identified memory bandwidth bottleneck in KV cache access patterns; 3.8$\times$ throughput improvement and 18$\times$ latency reduction via kernel retuning and continuous batching redesign.
+    \item 28$\times$ LLM cost reduction via vLLM/SGLang: hardware-aware configuration for RTX 4090 (24 GB VRAM).
+    \item Speculative decoding experiments and quantisation (AWQ, GPTQ) for VRAM-constrained deployment.
+  \end{itemize}
+}
+
+\cventry{2024--present}{Senior Software Engineer (Contract)}{EduTechConnect / Stellar Labs}{Remote}{}{
+  \begin{itemize}
+    \item High-throughput NLP pipeline with sub-500 ms end-to-end latency; real-time distributed automation engine.
+  \end{itemize}
+}
+
+\cventry{Mar 2026--present}{AI Automation Engineer}{EduTech Global}{Remote}{}{
+  \begin{itemize}
+    \item LLM inference workflows with structured output and multi-step reasoning at scale.
+  \end{itemize}
+}
+
+\cventry{Jan 2018--Jul 2022}{Data Analyst}{Bytelab Technologies Ltd}{Nigeria}{}{}
+
+\section{Key Projects}
+
+\cvitem{nebius-dynamo-sglang}{NVIDIA Dynamo 1.6.1 disaggregated inference on Nebius H100 SXM5 — Qwen3-32B tp=2; NATS JetStream + etcd + NIXL KV transfer for hardware-accelerated prefill/decode disaggregation. \href{https://github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}{github.com/AyeniOluwatosinOlawale/nebius-dynamo-sglang}}
+
+\cvitem{phase2-llm-inference-deep-dive}{CUDA KV cache kernel profiling (NVIDIA Nsight Systems + Compute) on RTX 4090: memory bandwidth bottleneck identification, 3.8$\times$ throughput improvement, speculative decoding, quantisation experiments. \href{https://github.com/AyeniOluwatosinOlawale/phase2-llm-inference-deep-dive}{github.com/AyeniOluwatosinOlawale/phase2-llm-inference-deep-dive}}
+
+\cvitem{production-grade-nebius-llm-benchmark}{2$\times$3 benchmark across H100 SXM5 hardware: llm-d vs NVIDIA Dynamo across vLLM/SGLang/TRT-LLM; 88,183 requests, 34.27 req/s; hardware cost \$1.09/GPU/hr. \href{https://github.com/AyeniOluwatosinOlawale/production-grade-nebius-llm-benchmark}{github.com/.../production-grade-nebius-llm-benchmark}}
+
+\cvitem{llm-inference-platform (GKE)}{Production LLM serving on NVIDIA L4 (GKE): vLLM + SGLang + AWQ quantisation; KEDA autoscaling; DCGM Exporter for GPU monitoring; Terraform IaC. \href{https://github.com/AyeniOluwatosinOlawale/llm-inference-platform}{github.com/AyeniOluwatosinOlawale/llm-inference-platform}}
+
+\cvitem{open-model-engine}{GPU-first inference benchmarking for self-hosted open models — vLLM, SGLang, TRT-LLM, LayerScale; CUDA profiling, quantisation, speculative decoding on RTX 4090. \href{https://github.com/AyeniOluwatosinOlawale/open-model-engine}{github.com/AyeniOluwatosinOlawale/open-model-engine}}
+
+\section{Education}
+\cventry{2022--2023}{MSc Artificial Intelligence and Applications, \textbf{Distinction}}{University of Strathclyde}{Glasgow, UK}{}{}
+\cventry{2010--2016}{MTech / BSc Physics}{Federal University of Technology Akure}{Nigeria}{}{}
+
+\section{Open Source}
+\cvitem{48 public repos}{\href{https://github.com/AyeniOluwatosinOlawale}{github.com/AyeniOluwatosinOlawale} — CUDA profiling labs, inference benchmarks, Kubernetes stacks, fine-tuning pipelines}
+
+\end{document}
