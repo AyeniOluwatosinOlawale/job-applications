@@ -127,3 +127,6 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-18,Nous Research,Hiring Team,recruiting@nousresearch.com,unknown,AI Research / Open-weight models,true,false,,,Sent 2026-12-18. Address taken from careers page.
 2026-12-18,Crusoe,Hiring Team,careers@crusoe.ai,unknown,GPU Cloud / Managed AI Inference,true,false,,,Sent 2026-12-18. email_found=inferred.
 2026-12-18,Arcee AI,Hiring Team,careers@arcee.ai,unknown,Small open models / fine-tuning,true,false,,,Sent 2026-12-18. email_found=inferred.
+2026-12-21,DeepInfra,Hiring Team,careers@deepinfra.com,unknown,GPU Inference API / Open-Model Serving,true,false,,,Sent 2026-12-21. email_found=inferred.
+2026-12-21,fal.ai,Hiring Team,careers@fal.ai,unknown,Generative Media Inference Platform,true,false,,,Sent 2026-12-21. email_found=inferred.
+2026-12-21,Gensyn,Hiring Team,careers@gensyn.ai,unknown,Decentralised ML Compute / London,true,false,,,Sent 2026-12-21. email_found=inferred.

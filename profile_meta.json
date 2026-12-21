@@ -1,1 +1,1 @@
-{"last_profile_refresh": "2026-12-17", "github_repo_count": 48, "refresh_note": "2026-12-17: GitHub API returned 403 again, portfolio DNS-blocked, LinkedIn DNS-blocked — external sources unavailable in CCR session. Repo count unchanged at 48."}
+{"last_profile_refresh": "2026-12-17", "github_repo_count": 48, "refresh_note": "2026-12-21: refresh due but GitHub API 403, portfolio/LinkedIn blocked; not refreshed. last_profile_refresh left unchanged so it retries."}
