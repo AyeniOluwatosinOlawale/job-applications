@@ -131,5 +131,8 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-21,fal.ai,Hiring Team,careers@fal.ai,unknown,Generative Media Inference Platform,true,false,,,Sent 2026-12-21. email_found=inferred.
 2026-12-21,Gensyn,Hiring Team,careers@gensyn.ai,unknown,Decentralised ML Compute / London,true,false,,,Sent 2026-12-21. email_found=inferred.
 2026-12-22,Anysphere (Cursor),Hiring Team,hiring@anysphere.inc,unknown,AI Coding / Low-latency LLM Serving,true,false,,,Sent 2026-12-22. email_found=inferred.
-2026-12-22,Lamini,Hiring Team,careers@lamini.ai,unknown,Enterprise LLM Tuning and Serving,true,false,,,Sent 2026-12-22. email_found=inferred.
+2026-12-22,Lamini,Hiring Team,careers@lamini.ai,unknown,Enterprise LLM Tuning and Serving,true,false,,bounced,Sent 2026-12-22. email_found=inferred. Bounced 550 5.1.1 detected 2026-12-23; no public email found - use Lever portal.
 2026-12-22,Contextual AI,Hiring Team,careers@contextual.ai,unknown,Enterprise RAG / LLM Platform,true,false,,,Sent 2026-12-22. email_found=inferred.
+2026-12-23,Vast.ai,Hiring Team,jobs@vast.ai,unknown,GPU Marketplace / Cloud,true,false,,,Sent 2026-12-23. email_found=published on vast.ai/careers.
+2026-12-23,Runpod,Hiring Team,careers@runpod.io,unknown,GPU Cloud / Serverless Inference,true,false,,,Sent 2026-12-23. email_found=inferred.
+2026-12-23,Pinecone,Hiring Team,careers@pinecone.io,unknown,Vector Database / RAG Infrastructure,true,false,,,Sent 2026-12-23. email_found=inferred.
