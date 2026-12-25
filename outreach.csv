@@ -136,6 +136,9 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-23,Vast.ai,Hiring Team,jobs@vast.ai,unknown,GPU Marketplace / Cloud,true,false,,,Sent 2026-12-23. email_found=published on vast.ai/careers.
 2026-12-23,Runpod,Hiring Team,careers@runpod.io,unknown,GPU Cloud / Serverless Inference,true,false,,,Sent 2026-12-23. email_found=inferred.
 2026-12-23,Pinecone,Hiring Team,careers@pinecone.io,unknown,Vector Database / RAG Infrastructure,true,false,,,Sent 2026-12-23. email_found=inferred.
-2026-12-24,Parasail,Hiring Team,careers@parasail.io,unknown,AI Inference Cloud,true,false,,,Sent 2026-12-24. email_found=inferred.
+2026-12-24,Parasail,Hiring Team,careers@parasail.io,unknown,AI Inference Cloud,true,false,,bounced,Sent 2026-12-24. email_found=inferred. Bounced 550 5.1.1 detected 2026-12-25.
 2026-12-24,d-Matrix,Hiring Team,careers@d-matrix.ai,unknown,AI Inference Hardware,true,false,,,Sent 2026-12-24. email_found=inferred.
-2026-12-24,Novita AI,Hiring Team,careers@novita.ai,unknown,Inference API / GPU Cloud,true,false,,,Sent 2026-12-24. email_found=inferred.
+2026-12-24,Novita AI,Hiring Team,careers@novita.ai,unknown,Inference API / GPU Cloud,true,false,,bounced,Sent 2026-12-24. email_found=inferred. Bounced 550 5.1.1 detected 2026-12-25.
+2026-12-25,Unsloth AI,Hiring Team,careers@unsloth.ai,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
+2026-12-25,Lightmatter,Hiring Team,careers@lightmatter.co,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
+2026-12-25,SiliconFlow,Hiring Team,careers@siliconflow.com,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
