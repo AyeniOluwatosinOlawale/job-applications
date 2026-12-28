@@ -1,1 +1,1 @@
-{"last_profile_refresh": "2026-12-25", "github_repo_count": 48, "refresh_note": "2026-12-25: GitHub API returned 403 via WebFetch; no changes made."}
+{"last_profile_refresh": "2026-12-25", "github_repo_count": 48, "refresh_note": "2026-12-28: GitHub API returned 403 via WebFetch again; no changes made. last_profile_refresh left at 2026-12-25 so retry occurs next run."}

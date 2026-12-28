@@ -142,3 +142,6 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-25,Unsloth AI,Hiring Team,careers@unsloth.ai,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
 2026-12-25,Lightmatter,Hiring Team,careers@lightmatter.co,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
 2026-12-25,SiliconFlow,Hiring Team,careers@siliconflow.com,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
+2026-12-28,Cerebrium,Hiring Team,careers@cerebrium.ai,unknown,AI Infrastructure / Serverless GPU,true,false,,,Sent 2026-12-28. email_found=inferred.
+2026-12-28,Weaviate,Hiring Team,careers@weaviate.io,unknown,AI Infrastructure / Vector DB,true,false,,,Sent 2026-12-28. email_found=inferred.
+2026-12-28,Rebellions,Hiring Team,careers@rebellions.ai,unknown,AI Hardware,true,false,,,Sent 2026-12-28. email_found=inferred.
