@@ -84,9 +84,9 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-11-26,AI21 Labs,Hiring Team,careers@ai21.com,unknown,AI Research / LLM Serving,true,,,,Sent 2026-11-26. Jamba SSM-Transformer hybrid model — inference serving for novel architectures. email_found=inferred
 2026-11-26,Jina AI,Hiring Team,careers@jina.ai,unknown,AI / Multimodal Inference,true,,,,Sent 2026-11-26. ColPali multimodal embedding inference at scale — Reader API production serving. email_found=inferred
 2026-11-26,Covariant,Hiring Team,careers@covariant.ai,unknown,Robotics AI / Foundation Models,true,,,,Sent 2026-11-26. RFM-1 robotics foundation model — real-time inference at edge with action loop constraints. email_found=inferred
-2026-11-27,Scale AI,Hiring Team,careers@scale.com,unknown,AI Company (LLM Serving),true,email_found=inferred. London LLM serving infra role. No named contact found. Best-effort careers@ address.
-2026-11-27,deepset,Hiring Team,careers@deepset.ai,unknown,AI Company (LLM Platform),true,email_found=inferred. NLP/LLM platform - Haystack. No named contact found. Best-effort careers@ address.
-2026-11-27,Anyscale,Hiring Team,careers@anyscale.com,unknown,AI Company (ML Infra),true,email_found=inferred. Ray Serve / distributed LLM serving. No named contact found. Best-effort careers@ address.
+2026-11-27,Scale AI,Hiring Team,careers@scale.com,unknown,AI Company (LLM Serving),true,email_found=inferred. London LLM serving infra role. No named contact found. Best-effort careers@ address.,,,
+2026-11-27,deepset,Hiring Team,careers@deepset.ai,unknown,AI Company (LLM Platform),true,email_found=inferred. NLP/LLM platform - Haystack. No named contact found. Best-effort careers@ address.,,,
+2026-11-27,Anyscale,Hiring Team,careers@anyscale.com,unknown,AI Company (ML Infra),true,email_found=inferred. Ray Serve / distributed LLM serving. No named contact found. Best-effort careers@ address.,,,
 2026-11-30,Helsing,Hiring Team,careers@helsing.ai,unknown,Defense AI / ML Engineering,true,,,,Sent 2026-11-30. European defense AI company with London office — real-time reliable AI for defense applications; multiple ML Engineering + inference GPU roles open in London. email_found=inferred
 2026-11-30,Ultralytics,Hiring Team,careers@ultralytics.com,unknown,AI Company / Computer Vision + LLM,true,,,,Sent 2026-11-30. London-based ML company (YOLO models) with new LLM Engineer + ML Engineer team in London — growing inference engineering capability. email_found=inferred
 2026-11-30,Granola,Hiring Team,careers@granola.so,unknown,AI Startup / AI-Native Productivity,true,,,,Sent 2026-11-30. London AI-native meeting and productivity startup (backed by Index Ventures) — real-time LLM inference for audio transcription and understanding at scale. AI Engineer role open. email_found=inferred
@@ -120,7 +120,7 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-16,FriendliAI,Hiring Team,careers@friendli.ai,unknown,AI Inference Serving / Friendli Engine Platform,true,false,,,Sent 2026-12-16. Friendli Engine inference serving platform competing with vLLM/SGLang — iteration-level scheduling and throughput-per-dollar optimisation. email_found=confirmed (careers@friendli.ai)
 2026-12-16,Hyperbolic,Hiring Team,careers@hyperbolic.xyz,unknown,GPU Inference API / Open-Model Serving,true,false,,bounced,Sent 2026-12-16. GPU marketplace + low-latency inference API for open models — bridging hardware availability with production-grade serving efficiency. email_found=inferred | bounce detected 2026-12-18
 2026-12-16,Prime Intellect,Hiring Team,careers@primeintellect.ai,unknown,Decentralised AI Training & Inference Research,true,false,,bounced,Sent 2026-12-16. INTELLECT programme for decentralised training/inference — disaggregated serving + distributed compute coordination research. email_found=inferred | bounce detected 2026-12-18
-
+,,,,,,,,,,
 2026-12-17,Tenstorrent,Hiring Team,careers@tenstorrent.com,unknown,AI Hardware / Hardware-Native LLM Inference,true,false,,,Sent 2026-12-17. Jim Keller AI hardware startup -- hardware-native tensor streaming for LLM inference; H100 benchmark + GKE platform + H100 NVL radix attention bullets. email_found=inferred
 2026-12-17,Imbue,Hiring Team,careers@imbue.com,unknown,AI Research / Reasoning and Agent Capabilities,true,false,,bounced,Sent 2026-12-17. Reasoning/agent AI lab remote-friendly -- frontier inference for long-horizon reasoning; H100 benchmark + GKE platform + H100 NVL radix attention bullets. email_found=inferred | bounce detected 2026-12-18
 2026-12-17,Vellum AI,Hiring Team,careers@vellum.ai,unknown,LLM Development and Deployment Platform,true,false,,,Sent 2026-12-17. LLM dev/deployment platform -- inference reliability at scale; GKE platform + H100 benchmark + AWQ+speculative decoding bullets. email_found=inferred
@@ -139,9 +139,12 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-24,Parasail,Hiring Team,careers@parasail.io,unknown,AI Inference Cloud,true,false,,bounced,Sent 2026-12-24. email_found=inferred. Bounced 550 5.1.1 detected 2026-12-25.
 2026-12-24,d-Matrix,Hiring Team,careers@d-matrix.ai,unknown,AI Inference Hardware,true,false,,,Sent 2026-12-24. email_found=inferred.
 2026-12-24,Novita AI,Hiring Team,careers@novita.ai,unknown,Inference API / GPU Cloud,true,false,,bounced,Sent 2026-12-24. email_found=inferred. Bounced 550 5.1.1 detected 2026-12-25.
-2026-12-25,Unsloth AI,Hiring Team,careers@unsloth.ai,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
-2026-12-25,Lightmatter,Hiring Team,careers@lightmatter.co,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
-2026-12-25,SiliconFlow,Hiring Team,careers@siliconflow.com,unknown,AI Company,true,false,,,Sent 2026-12-25. email_found=inferred.
+2026-12-25,Unsloth AI,Hiring Team,careers@unsloth.ai,unknown,AI Company,true,false,,bounced,Sent 2026-12-25. email_found=inferred. BOUNCED (DSN detected 2026-12-29 run).
+2026-12-25,Lightmatter,Hiring Team,careers@lightmatter.co,unknown,AI Company,true,false,,bounced,Sent 2026-12-25. email_found=inferred. BOUNCED (DSN detected 2026-12-29 run).
+2026-12-25,SiliconFlow,Hiring Team,careers@siliconflow.com,unknown,AI Company,true,false,,bounced,Sent 2026-12-25. email_found=inferred. BOUNCED (DSN detected 2026-12-29 run).
 2026-12-28,Cerebrium,Hiring Team,careers@cerebrium.ai,unknown,AI Infrastructure / Serverless GPU,true,false,,,Sent 2026-12-28. email_found=inferred.
 2026-12-28,Weaviate,Hiring Team,careers@weaviate.io,unknown,AI Infrastructure / Vector DB,true,false,,,Sent 2026-12-28. email_found=inferred.
-2026-12-28,Rebellions,Hiring Team,careers@rebellions.ai,unknown,AI Hardware,true,false,,,Sent 2026-12-28. email_found=inferred.
+2026-12-28,Rebellions,Hiring Team,careers@rebellions.ai,unknown,AI Hardware,true,false,,bounced,Sent 2026-12-28. email_found=inferred. BOUNCED (DSN detected 2026-12-29 run).
+2026-12-29,Seldon,Hiring Team,careers@seldon.io,unknown,AI Infrastructure,true,false,,,Sent 2026-12-29. email_found=inferred.
+2026-12-29,Nebius,Hiring Team,careers@nebius.com,unknown,AI Infrastructure,true,false,,,Sent 2026-12-29. email_found=inferred.
+2026-12-29,Axelera AI,Hiring Team,careers@axelera.ai,unknown,AI Infrastructure,true,false,,,Sent 2026-12-29. email_found=inferred.
