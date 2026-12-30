@@ -148,3 +148,6 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-29,Seldon,Hiring Team,careers@seldon.io,unknown,AI Infrastructure,true,false,,,Sent 2026-12-29. email_found=inferred.
 2026-12-29,Nebius,Hiring Team,careers@nebius.com,unknown,AI Infrastructure,true,false,,,Sent 2026-12-29. email_found=inferred.
 2026-12-29,Axelera AI,Hiring Team,careers@axelera.ai,unknown,AI Infrastructure,true,false,,,Sent 2026-12-29. email_found=inferred.
+2026-12-30,Snorkel AI,Hiring Team,careers@snorkel.ai,unknown,UK/US AI Company,true,,,,email_found=confirmed on snorkel.ai/contact
+2026-12-30,Zyphra,Hiring Team,careers@zyphra.com,unknown,AI Research Lab,true,,,,email_found=inferred
+2026-12-30,Kyutai,Hiring Team,careers@kyutai.org,unknown,AI Research Lab,true,,,,email_found=inferred
