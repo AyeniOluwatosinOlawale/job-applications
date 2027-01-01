@@ -152,5 +152,8 @@ date,company,contact_name,contact_email,contact_role,company_type,email_sent,fol
 2026-12-30,Zyphra,Hiring Team,careers@zyphra.com,unknown,AI Research Lab,true,,,,email_found=inferred
 2026-12-30,Kyutai,Hiring Team,careers@kyutai.org,unknown,AI Research Lab,true,,,bounced,email_found=inferred; BOUNCED 2026-12-30
 2026-12-31,TensorWave,Hiring Team,careers@tensorwave.com,unknown,GPU Cloud / AI Infra,true,,,,email_found=inferred
-2026-12-31,Photoroom,Hiring Team,careers@photoroom.com,unknown,Generative AI Product,true,,,,email_found=inferred
-2026-12-31,Voyage AI,Hiring Team,careers@voyageai.com,unknown,AI Research / Embeddings,true,,,,email_found=inferred
+2026-12-31,Photoroom,Hiring Team,careers@photoroom.com,unknown,Generative AI Product,true,,,bounced,email_found=inferred; BOUNCED 2026-12-31
+2026-12-31,Voyage AI,Hiring Team,careers@voyageai.com,unknown,AI Research / Embeddings,true,,,bounced,email_found=inferred; BOUNCED 2026-12-31
+2027-01-01,Pruna AI,Hiring Team,careers@pruna.ai,unknown,AI Infrastructure / Model Compression,true,,,,email_found=inferred
+2027-01-01,Lakera,Hiring Team,careers@lakera.ai,unknown,AI Security,true,,,,email_found=inferred
+2027-01-01,Cleanlab,Hiring Team,careers@cleanlab.ai,unknown,Data-centric AI,true,,,,email_found=inferred
